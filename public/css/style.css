@@ -1,0 +1,562 @@
+/* ==========================================================================
+   TaskNova Design System
+   Palette:
+     - Main:      #123458 (Deep Navy)
+     - Secondary: #4E8D9C (Teal) & #85C79A (Sage)
+   Strict Rules:
+     - Minimal border-radius (2px) on cards, buttons, inputs, modals
+     - Static normal sidebar (does not slide)
+     - Uniform borders on all 4 sides of cards/modules (no colored side stripe)
+     - Single color (#123458) for all Font Awesome icons, used sparingly
+     - Flat surfaces (no purple, no gradients)
+   ========================================================================== */
+
+:root {
+  --tn-primary: #123458;
+  --tn-primary-hover: #0e2845;
+  --tn-teal: #4E8D9C;
+  --tn-sage: #85C79A;
+  --tn-bg: #F4F6F9;
+  --tn-surface: #FFFFFF;
+  --tn-border: #D6DFE8;
+  --tn-text: #1B2838;
+  --tn-muted: #5C6B7A;
+
+  /* Override Bootstrap radii to crisp 2px */
+  --bs-border-radius: 2px;
+  --bs-border-radius-sm: 2px;
+  --bs-border-radius-lg: 2px;
+  --bs-border-radius-xl: 2px;
+  --bs-border-radius-pill: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--tn-bg);
+  color: var(--tn-text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* Single color (#123458) for all Font Awesome icons */
+.fa-solid,
+.fa-regular,
+.fa-brands,
+i[class*="fa-"] {
+  color: var(--tn-primary) !important;
+}
+
+/* App Shell & Normal Static Sidebar (no sliding/animation) */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-sidebar {
+  width: 240px;
+  min-width: 240px;
+  background-color: var(--tn-surface);
+  border-right: 1px solid var(--tn-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-brand {
+  padding: 20px 18px 16px 18px;
+  border-bottom: 1px solid var(--tn-border);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tn-primary);
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--tn-muted);
+  margin-top: 2px;
+}
+
+.sidebar-nav {
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.nav-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background-color: transparent;
+  color: var(--tn-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item-btn:hover {
+  background-color: #EDF2F7;
+  border-color: var(--tn-border);
+}
+
+.nav-item-btn.active {
+  background-color: #E6EEF6;
+  border: 1px solid #B8C9DC;
+  color: var(--tn-primary);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--tn-border);
+  background-color: #FAFBFD;
+}
+
+.sidebar-meta-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tn-muted);
+  font-weight: 600;
+}
+
+.sidebar-meta-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tn-primary);
+  margin-top: 2px;
+}
+
+.sidebar-meta-sub {
+  font-size: 11px;
+  color: var(--tn-muted);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+/* Main Content Area */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  background-color: var(--tn-surface);
+  border-bottom: 1px solid var(--tn-border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tn-primary);
+}
+
+.topbar-subtitle {
+  font-size: 12px;
+  color: var(--tn-muted);
+}
+
+.app-content {
+  padding: 20px 24px;
+  flex: 1;
+}
+
+.page-section {
+  display: none;
+}
+
+.page-section.active {
+  display: block;
+}
+
+/* Cards & Buttons (Uniform borders, crisp 2px radius) */
+.tn-card {
+  background-color: var(--tn-surface);
+  border: 1px solid var(--tn-border);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.tn-card-header {
+  background-color: var(--tn-surface);
+  border-bottom: 1px solid var(--tn-border);
+  padding: 12px 16px;
+}
+
+.tn-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tn-primary);
+}
+
+.btn {
+  border-radius: 2px !important;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: var(--tn-primary);
+  border-color: var(--tn-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--tn-primary-hover);
+  border-color: var(--tn-primary-hover);
+}
+
+.btn-outline-primary {
+  color: var(--tn-primary);
+  border-color: var(--tn-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--tn-primary);
+  border-color: var(--tn-primary);
+  color: #FFFFFF;
+}
+
+.btn-teal {
+  background-color: var(--tn-teal);
+  border-color: var(--tn-teal);
+  color: #FFFFFF;
+}
+
+.btn-teal:hover {
+  background-color: #3f7885;
+  border-color: #3f7885;
+  color: #FFFFFF;
+}
+
+.form-control,
+.form-select,
+.input-group-text {
+  border-radius: 2px !important;
+  border-color: var(--tn-border);
+}
+
+.form-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--tn-teal);
+  box-shadow: 0 0 0 2px rgba(78, 141, 156, 0.18);
+}
+
+.tn-input-addon {
+  background-color: #FAFBFD;
+}
+
+.tn-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tn-muted);
+  margin-bottom: 4px;
+}
+
+/* KPI Cards */
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tn-muted);
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tn-primary);
+  line-height: 1.2;
+  margin-top: 6px;
+}
+
+.kpi-note {
+  font-size: 12px;
+  color: var(--tn-muted);
+  margin-top: 4px;
+}
+
+.text-secondary-teal {
+  color: var(--tn-teal) !important;
+}
+
+.text-secondary-sage {
+  color: #3d7d52 !important;
+}
+
+/* Charts */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+}
+
+/* Tables */
+.tn-table thead th {
+  background-color: #FAFBFD;
+  color: var(--tn-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--tn-border);
+  padding: 9px 10px;
+  white-space: nowrap;
+}
+
+.tn-table tbody td {
+  padding: 9px 10px;
+  vertical-align: middle;
+  border-bottom: 1px solid #EAEFF5;
+}
+
+/* Status & Priority Badges (Flat, 2px radius, strictly palette colors) */
+.tn-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-priority-high {
+  background-color: var(--tn-primary);
+  color: #FFFFFF;
+}
+
+.badge-priority-medium {
+  background-color: var(--tn-teal);
+  color: #FFFFFF;
+}
+
+.badge-priority-low {
+  background-color: #E8EFF5;
+  color: var(--tn-primary);
+  border-color: var(--tn-border);
+}
+
+.badge-status-todo {
+  background-color: #EEF2F6;
+  color: var(--tn-primary);
+  border-color: var(--tn-border);
+}
+
+.badge-status-progress {
+  background-color: var(--tn-teal);
+  color: #FFFFFF;
+}
+
+.badge-status-completed {
+  background-color: var(--tn-sage);
+  color: #13331e;
+}
+
+/* Project Progress Bars */
+.tn-progress {
+  height: 8px;
+  background-color: #E8EEF4;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tn-progress-bar {
+  height: 100%;
+  background-color: var(--tn-sage);
+}
+
+/* Algorithm Telemetry Strip */
+.algo-telemetry {
+  background-color: #FAFBFD;
+  border: 1px solid var(--tn-border);
+  border-radius: 2px;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: var(--tn-primary);
+}
+
+/* Calendar Grid */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.calendar-weekdays > div {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tn-primary);
+  padding: 6px 4px;
+  background-color: #FAFBFD;
+  border: 1px solid var(--tn-border);
+  border-radius: 2px;
+  min-width: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-cell {
+  min-height: 98px;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--tn-surface);
+  border: 1px solid var(--tn-border);
+  border-radius: 2px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cal-cell:hover {
+  background-color: #F6F9FC;
+}
+
+.cal-cell.other-month {
+  background-color: #F9FAFB;
+  color: #9AA5B1;
+}
+
+.cal-cell.is-today {
+  border-color: var(--tn-teal);
+  background-color: #F2F8F9;
+}
+
+.cal-cell.is-selected {
+  border-color: var(--tn-primary);
+  background-color: #EDF2F7;
+}
+
+.cal-day-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tn-primary);
+}
+
+.cal-cell.other-month .cal-day-num {
+  color: #9AA5B1;
+  font-weight: 500;
+}
+
+.cal-task-pill {
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  max-width: 100%;
+  display: block;
+}
+
+.cal-task-todo {
+  background-color: var(--tn-primary);
+  color: #FFFFFF;
+}
+
+.cal-task-progress {
+  background-color: var(--tn-teal);
+  color: #FFFFFF;
+}
+
+.cal-task-completed {
+  background-color: var(--tn-sage);
+  color: #13331e;
+}
+
+.cal-more-label {
+  font-size: 11px;
+  color: var(--tn-muted);
+  font-weight: 600;
+}
+
+/* Modal */
+.tn-modal {
+  border-radius: 2px;
+  border: 1px solid var(--tn-border);
+}
+
+.tn-modal-header {
+  border-bottom: 1px solid var(--tn-border);
+  background-color: #FAFBFD;
+}
+
+.tn-modal-footer {
+  border-top: 1px solid var(--tn-border);
+  background-color: #FAFBFD;
+}
+
+/* Responsive static layout (sidebar stacks cleanly on small screens without sliding) */
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    min-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--tn-border);
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    padding: 8px 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .app-content {
+    padding: 14px;
+  }
+
+  .cal-cell {
+    min-height: 70px;
+  }
+}

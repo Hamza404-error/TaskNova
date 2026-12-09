@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskNova — Task & Project Management System</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Normal Static Sidebar (Does Not Slide) -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-title">TaskNova</div>
+        <div class="brand-subtitle">Project &amp; Task System</div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button type="button" class="nav-item-btn active" data-page="dashboard">
+          <i class="fa-solid fa-gauge nav-icon"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item-btn" data-page="tasks">
+          <i class="fa-solid fa-list-check nav-icon"></i>
+          <span>Tasks</span>
+        </button>
+        <button type="button" class="nav-item-btn" data-page="calendar">
+          <i class="fa-solid fa-calendar-days nav-icon"></i>
+          <span>Calendar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-meta-label">Backend Engine</div>
+        <div class="sidebar-meta-value">C++ Drogon Framework</div>
+        <div class="sidebar-meta-sub">Doubly Linked List · Merge/Quick Sort · Binary/Linear Search</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div>
+          <h1 id="pageTitle" class="topbar-title mb-0">Dashboard</h1>
+          <div id="pageSubtitle" class="topbar-subtitle">Overview of project progress, deadlines, and workload</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" id="btnNewTaskGlobal" class="btn btn-primary btn-sm px-3 py-2 text-nowrap">
+            + New Task
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ==================== DASHBOARD PAGE ==================== -->
+        <section id="page-dashboard" class="page-section active">
+          <!-- KPI Summary Row (No side color stripes, minimal 2px radius, no icons) -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="card tn-card h-100">
+                <div class="card-body">
+                  <div class="kpi-label">Total Tasks</div>
+                  <div id="kpiTotal" class="kpi-value">0</div>
+                  <div class="kpi-note">Stored in Linked List</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="card tn-card h-100">
+                <div class="card-body">
+                  <div class="kpi-label">In Progress</div>
+                  <div id="kpiInProgress" class="kpi-value text-secondary-teal">0</div>
+                  <div class="kpi-note">Active deliverables</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="card tn-card h-100">
+                <div class="card-body">
+                  <div class="kpi-label">Completed</div>
+                  <div id="kpiCompleted" class="kpi-value text-secondary-sage">0</div>
+                  <div id="kpiCompletionRate" class="kpi-note">0% completion rate</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="card tn-card h-100">
+                <div class="card-body">
+                  <div class="kpi-label">Overdue</div>
+                  <div id="kpiOverdue" class="kpi-value">0</div>
+                  <div id="kpiTodoSub" class="kpi-note">0 pending in Todo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exactly 2 Diagrams on Dashboard -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-5">
+              <div class="card tn-card h-100">
+                <div class="card-header tn-card-header">
+                  <h2 class="tn-card-title mb-0">Task Status Breakdown</h2>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                  <div class="chart-wrapper">
+                    <canvas id="statusChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-7">
+              <div class="card tn-card h-100">
+                <div class="card-header tn-card-header">
+                  <h2 class="tn-card-title mb-0">Tasks by Priority</h2>
+                </div>
+                <div class="card-body">
+                  <div class="chart-wrapper">
+                    <canvas id="priorityChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Progress & Upcoming Deadlines -->
+          <div class="row g-3">
+            <div class="col-12 col-lg-5">
+              <div class="card tn-card h-100">
+                <div class="card-header tn-card-header">
+                  <h2 class="tn-card-title mb-0">Project Progress</h2>
+                </div>
+                <div class="card-body" id="projectProgressList">
+                  <div class="text-muted small">Loading projects...</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-7">
+              <div class="card tn-card h-100">
+                <div class="card-header tn-card-header d-flex justify-content-between align-items-center">
+                  <h2 class="tn-card-title mb-0">Upcoming Deadlines</h2>
+                  <button type="button" id="btnGoTasksFromDash" class="btn btn-outline-primary btn-sm">
+                    View All Tasks
+                  </button>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table tn-table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Task</th>
+                          <th>Project</th>
+                          <th>Priority</th>
+                          <th>Due Date</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="upcomingTasksBody">
+                        <tr><td colspan="5" class="text-center text-muted py-3">Loading...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TASKS PAGE ==================== -->
+        <section id="page-tasks" class="page-section">
+          <div class="card tn-card mb-3">
+            <div class="card-body">
+              <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-6 col-lg-4">
+                  <label for="searchInput" class="form-label tn-label">Search Tasks</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text tn-input-addon">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Title, project, assignee, or ID...">
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                  <label for="searchAlgoSelect" class="form-label tn-label">Search Algorithm</label>
+                  <select id="searchAlgoSelect" class="form-select form-select-sm">
+                    <option value="linear" selected>Linear Search</option>
+                    <option value="binary">Binary Search</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                  <label for="sortBySelect" class="form-label tn-label">Sort By</label>
+                  <select id="sortBySelect" class="form-select form-select-sm">
+                    <option value="dueDate" selected>Due Date</option>
+                    <option value="priority">Priority</option>
+                    <option value="title">Title</option>
+                    <option value="status">Status</option>
+                    <option value="project">Project</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                  <label for="sortAlgoSelect" class="form-label tn-label">Sort Algorithm</label>
+                  <select id="sortAlgoSelect" class="form-select form-select-sm">
+                    <option value="merge" selected>Merge Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                  <label for="sortOrderSelect" class="form-label tn-label">Order</label>
+                  <select id="sortOrderSelect" class="form-select form-select-sm">
+                    <option value="asc" selected>Ascending</option>
+                    <option value="desc">Descending</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-2 col-lg-2">
+                  <label for="filterStatusSelect" class="form-label tn-label">Status Filter</label>
+                  <select id="filterStatusSelect" class="form-select form-select-sm">
+                    <option value="All" selected>All Statuses</option>
+                    <option value="Todo">Todo</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-2 col-lg-2">
+                  <label for="filterPrioritySelect" class="form-label tn-label">Priority Filter</label>
+                  <select id="filterPrioritySelect" class="form-select form-select-sm">
+                    <option value="All" selected>All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- C++ Backend Algorithm Telemetry Bar -->
+              <div class="algo-telemetry mt-3" id="algoTelemetry">
+                Ready
+              </div>
+            </div>
+          </div>
+
+          <div class="card tn-card">
+            <div class="card-header tn-card-header d-flex justify-content-between align-items-center">
+              <h2 class="tn-card-title mb-0">Task Directory</h2>
+              <span id="taskCountSummary" class="small text-muted">0 tasks</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table tn-table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th style="width: 56px;">ID</th>
+                      <th>Task &amp; Description</th>
+                      <th>Project</th>
+                      <th>Assignee</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Due Date</th>
+                      <th class="text-end" style="width: 140px;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tasksTableBody">
+                    <tr><td colspan="8" class="text-center text-muted py-4">Loading tasks...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CALENDAR PAGE ==================== -->
+        <section id="page-calendar" class="page-section">
+          <div class="row g-3">
+            <div class="col-12 col-xl-8">
+              <div class="card tn-card">
+                <div class="card-header tn-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <h2 id="calendarMonthLabel" class="tn-card-title mb-0">December 2026</h2>
+                  <div class="d-flex align-items-center gap-2">
+                    <button type="button" id="btnCalPrev" class="btn btn-outline-primary btn-sm">Prev</button>
+                    <button type="button" id="btnCalToday" class="btn btn-outline-primary btn-sm">Today</button>
+                    <button type="button" id="btnCalNext" class="btn btn-outline-primary btn-sm">Next</button>
+                  </div>
+                </div>
+                <div class="card-body p-2 p-md-3">
+                  <div class="calendar-weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                  </div>
+                  <div id="calendarGrid" class="calendar-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+              <div class="card tn-card h-100">
+                <div class="card-header tn-card-header d-flex justify-content-between align-items-center">
+                  <h2 id="selectedDateHeading" class="tn-card-title mb-0">Selected Day</h2>
+                  <button type="button" id="btnAddTaskOnDate" class="btn btn-primary btn-sm">+ Add Here</button>
+                </div>
+                <div class="card-body" id="selectedDateTasks">
+                  <p class="text-muted small mb-0">Click a day on the calendar to inspect scheduled tasks.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Task Modal -->
+  <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content tn-modal">
+        <form id="taskForm">
+          <div class="modal-header tn-modal-header">
+            <h5 class="modal-title" id="taskModalLabel">New Task</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="taskIdField">
+            <div class="mb-3">
+              <label for="taskTitleField" class="form-label tn-label">Title *</label>
+              <input type="text" id="taskTitleField" class="form-control" required maxlength="120" placeholder="Enter task title">
+            </div>
+            <div class="mb-3">
+              <label for="taskDescField" class="form-label tn-label">Description</label>
+              <textarea id="taskDescField" class="form-control" rows="2" maxlength="500" placeholder="Task details and deliverables"></textarea>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="taskProjectField" class="form-label tn-label">Project</label>
+                <input type="text" id="taskProjectField" class="form-control" value="Core Platform" maxlength="60">
+              </div>
+              <div class="col-6">
+                <label for="taskAssigneeField" class="form-label tn-label">Assignee</label>
+                <input type="text" id="taskAssigneeField" class="form-control" placeholder="Team member name" maxlength="60">
+              </div>
+            </div>
+            <div class="row g-2">
+              <div class="col-4">
+                <label for="taskPriorityField" class="form-label tn-label">Priority</label>
+                <select id="taskPriorityField" class="form-select">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="col-4">
+                <label for="taskStatusField" class="form-label tn-label">Status</label>
+                <select id="taskStatusField" class="form-select">
+                  <option value="Todo" selected>Todo</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div class="col-4">
+                <label for="taskDueDateField" class="form-label tn-label">Due Date</label>
+                <input type="date" id="taskDueDateField" class="form-control">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer tn-modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm px-3">Save Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS & Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

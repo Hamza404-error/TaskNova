@@ -6,6 +6,7 @@ int main()
     // Set server address and port
     drogon::app().addListener("0.0.0.0", 5555);
 
+    drogon::app().setDocumentRoot("./views");
     // Create our first API
     drogon::app().registerHandler(
         "/api/hello",

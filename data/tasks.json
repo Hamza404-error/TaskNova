@@ -1,0 +1,138 @@
+{
+  "nextId" : 14,
+  "tasks" : 
+  [
+    {
+      "assignee" : "Salma Adel",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Finalize TaskNova color palette, typography, and Bootstrap 5 layout rules.",
+      "dueDate" : "2026-12-03",
+      "id" : 1,
+      "priority" : "High",
+      "project" : "Core Platform",
+      "status" : "Completed",
+      "title" : "Design System & UI Tokens",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Omar Hassan",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Build C++ TaskLinkedList node insertion, deletion, and traversal.",
+      "dueDate" : "2026-12-04",
+      "id" : 2,
+      "priority" : "High",
+      "project" : "Backend Engine",
+      "status" : "Completed",
+      "title" : "Implement Doubly Linked List Engine",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Nour Ibrahim",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Validate task payloads and enforce safe status/priority values.",
+      "dueDate" : "2026-12-05",
+      "id" : 10,
+      "priority" : "High",
+      "project" : "QA & Testing",
+      "status" : "Completed",
+      "title" : "Security & Input Sanitization",
+      "updatedAt" : "2026-12-06 18:01:44"
+    },
+    {
+      "assignee" : "omar",
+      "createdAt" : "2026-12-06 17:55:37",
+      "description" : "dsfd",
+      "dueDate" : "2026-12-06",
+      "id" : 13,
+      "priority" : "Medium",
+      "project" : "Core Platform",
+      "status" : "Completed",
+      "title" : "j",
+      "updatedAt" : "2026-12-06 18:01:41"
+    },
+    {
+      "assignee" : "Omar Hassan",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Add in-place linked list sorting algorithms for priority and due dates.",
+      "dueDate" : "2026-12-07",
+      "id" : 3,
+      "priority" : "High",
+      "project" : "Backend Engine",
+      "status" : "In Progress",
+      "title" : "Integrate Merge Sort & Quick Sort",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Youssef Nabil",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Expose fast search endpoints with comparison telemetry in Drogon.",
+      "dueDate" : "2026-12-08",
+      "id" : 4,
+      "priority" : "Medium",
+      "project" : "Backend Engine",
+      "status" : "In Progress",
+      "title" : "Build Binary & Linear Search APIs",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Salma Adel",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Connect status and priority charts to live Drogon API statistics.",
+      "dueDate" : "2026-12-09",
+      "id" : 6,
+      "priority" : "High",
+      "project" : "Frontend UI",
+      "status" : "In Progress",
+      "title" : "Dashboard Metrics & Charts",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Nour Ibrahim",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Verify JSON serialization and recovery across server restarts.",
+      "dueDate" : "2026-12-10",
+      "id" : 5,
+      "priority" : "Medium",
+      "project" : "Core Platform",
+      "status" : "Todo",
+      "title" : "Database Persistence Validation",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Laila Samir",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Render task deadlines across monthly calendar cells with date filtering.",
+      "dueDate" : "2026-12-12",
+      "id" : 7,
+      "priority" : "Medium",
+      "project" : "Frontend UI",
+      "status" : "Todo",
+      "title" : "Monthly Calendar Grid View",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Karim Tarek",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Prepare live demonstration of sorting and searching performance.",
+      "dueDate" : "2026-12-15",
+      "id" : 8,
+      "priority" : "Low",
+      "project" : "Operations",
+      "status" : "Todo",
+      "title" : "Sprint Review Presentation",
+      "updatedAt" : "2026-12-06 17:48:21"
+    },
+    {
+      "assignee" : "Youssef Nabil",
+      "createdAt" : "2026-12-06 17:48:21",
+      "description" : "Measure Drogon endpoint throughput under concurrent requests.",
+      "dueDate" : "2026-12-18",
+      "id" : 9,
+      "priority" : "Low",
+      "project" : "QA & Testing",
+      "status" : "Todo",
+      "title" : "API Load & Latency Benchmark",
+      "updatedAt" : "2026-12-06 17:48:21"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "listeners": [
+    {
+      "address": "127.0.0.1",
+      "port": 8090,
+      "https": false
+    }
+  ],
+  "app": {
+    "number_of_threads": 2,
+    "enable_session": false,
+    "document_root": "./public",
+    "home_page": "index.html",
+    "use_implicit_page": true,
+    "implicit_page": "index.html",
+    "log": {
+      "log_path": "./logs",
+      "logfile_base_name": "tasknova",
+      "log_size_limit": 10000000,
+      "log_level": "INFO"
+    },
+    "run_as_daemon": false,
+    "relaunch_on_error": false,
+    "use_sendfile": true,
+    "use_gzip": true,
+    "static_files_cache_time": 0,
+    "idle_connection_timeout": 60,
+    "server_header_field": "TaskNova/1.0 (Drogon)"
+  }
+}

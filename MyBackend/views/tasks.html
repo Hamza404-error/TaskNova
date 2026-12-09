@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Launch — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-violet selection:text-on-electric-violet">
+
+  <!-- App Shell -->
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Collapsible Sidebar (240px default, 68px collapsed) -->
+    <aside id="app-sidebar" class="w-[240px] shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline flex flex-col justify-between transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-3">
+        <!-- Workspace Switcher & Collapse Toggle -->
+        <div class="flex items-center justify-between gap-2 px-1.5 py-1">
+          <button type="button" id="workspace-btn" class="flex items-center gap-2.5 min-w-0 rounded px-1.5 py-1 hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="w-7 h-7 shrink-0 rounded bg-electric-violet text-on-electric-violet flex items-center justify-center font-headline text-title-sm">C</span>
+            <span class="sidebar-label flex items-center gap-1 min-w-0">
+              <span class="font-title text-title-sm text-on-surface truncate">Cadence</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">unfold_more</span>
+            </span>
+          </button>
+          <button type="button" id="sidebar-toggle" aria-label="Toggle sidebar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-7 h-7 shrink-0 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <!-- Quick Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <button type="button" class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+            <span class="sidebar-label font-label text-label-lg truncate">Dashboard</span>
+          </button>
+          <button type="button" class="nav-item flex items-center justify-between gap-2 px-2.5 py-2 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">inbox</span>
+              <span class="sidebar-label font-label text-label-lg truncate">Inbox</span>
+            </span>
+            <span class="sidebar-label px-1.5 py-0.5 rounded-full bg-violet-tint text-on-violet-tint font-mono text-mono-sm tabular-nums">4</span>
+          </button>
+          <button type="button" aria-current="page" class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded bg-surface-container-high text-on-surface border border-outline transition-colors duration-state-change text-left">
+            <span class="material-symbols-outlined text-[18px] text-electric-violet shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">folder_open</span>
+            <span class="sidebar-label font-label text-label-lg truncate">Projects</span>
+          </button>
+          <button type="button" class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">calendar_today</span>
+            <span class="sidebar-label font-label text-label-lg truncate">Calendar</span>
+          </button>
+          <button type="button" class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">bar_chart</span>
+            <span class="sidebar-label font-label text-label-lg truncate">Analytics</span>
+          </button>
+        </nav>
+
+        <!-- Pinned Projects -->
+        <div class="flex flex-col gap-2 pt-3 border-t border-outline">
+          <div class="sidebar-label flex items-center justify-between px-2.5">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Pinned Projects</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <button type="button" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded bg-violet-tint text-on-violet-tint transition-colors duration-state-change text-left">
+              <span class="w-2 h-2 rounded-full bg-electric-violet shrink-0"></span>
+              <span class="sidebar-label font-label text-label-md truncate">Product Launch</span>
+            </button>
+            <button type="button" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+              <span class="w-2 h-2 rounded-full bg-warm-amber shrink-0"></span>
+              <span class="sidebar-label font-label text-label-md truncate">Design System v3</span>
+            </button>
+            <button type="button" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+              <span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+              <span class="sidebar-label font-label text-label-md truncate">Mobile App Q4</span>
+            </button>
+            <button type="button" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+              <span class="w-2 h-2 rounded-full bg-info shrink-0"></span>
+              <span class="sidebar-label font-label text-label-md truncate">Growth Experiments</span>
+            </button>
+          </div>
+          <button type="button" id="new-project-btn" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change text-left">
+            <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">add</span>
+            <span class="sidebar-label font-label text-label-md truncate">New Project</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- User Profile & Settings Anchored at Bottom -->
+      <div class="p-3 border-t border-outline flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkXxStvsIBYqd5BCJsvjukz-uKNB642xyT5unNA8ZfqnOIDPzIvrgkPnATRZA92-zShB4vS4glMmdk7njHJwn8EokaTJmZWWu2hqCYpZfQcpOIKPYbP1AJ83uoMEpv5Iy7QT9yCTu2oQRdN_fM4mdBlD8oeOQ3sYJsEf3ZgKmJvmk5IgC-6HtArozoBciNugPIdfuwmwSa4bfNtbp6b1WxjwqRJafnSVnfcjBW1oL5XSy5giU" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-outline shrink-0">
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span class="font-title text-label-lg text-on-surface truncate">Elena Vance</span>
+            <span class="font-body text-label-sm text-on-surface-muted truncate">Lead Designer</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Workspace settings" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="sidebar-label inline-flex items-center justify-center w-8 h-8 shrink-0 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header Bar (64px) -->
+      <header class="h-[64px] shrink-0 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4">
+        <!-- Left: Breadcrumb & View Switcher -->
+        <div class="flex items-center gap-6 min-w-0">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 shrink-0">
+            <span class="font-body text-body-sm text-on-surface-muted">Projects</span>
+            <span class="text-on-surface-muted font-body text-body-sm">/</span>
+            <span class="font-title text-title-sm text-on-surface flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-electric-violet"></span>
+              Product Launch
+            </span>
+          </nav>
+
+          <!-- View Switcher Tabs -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Workspace views" class="inline-flex items-center p-1 rounded bg-surface-container-low border border-outline gap-1">
+              <button role="tab" id="tab-kanban" aria-selected="true" aria-controls="panel-kanban" tabindex="0" class="view-tab inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-electric-violet" aria-hidden="true">view_kanban</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Kanban Board</span>
+              </button>
+              <button role="tab" id="tab-list" aria-selected="false" aria-controls="panel-list" tabindex="-1" class="view-tab inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_list_bulleted</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">List View</span>
+              </button>
+              <button role="tab" id="tab-timeline" aria-selected="false" aria-controls="panel-timeline" tabindex="-1" class="view-tab inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_view_week</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Timeline</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Global Search (Cmd+K), Filter/Sort, Avatars, + Add Task -->
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Global Command Search Bar -->
+          <button type="button" id="cmd-k-trigger" class="hidden lg:flex items-center justify-between gap-4 w-56 px-3 py-1.5 rounded bg-surface-container border border-outline hover:border-outline-variant text-on-surface-muted transition-colors duration-state-change">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+              <span class="font-body text-body-sm">Search tasks...</span>
+            </span>
+            <kbd class="px-1.5 py-0.5 rounded-xs bg-surface-container-high border border-outline font-mono text-mono-sm text-on-surface-subtle">Cmd+K</kbd>
+          </button>
+
+          <!-- Filter Control -->
+          <div class="relative">
+            <button type="button" id="filter-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-subtle hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+              <span id="filter-label" class="font-label text-label-md" data-design-text-token="label-md">Filter</span>
+            </button>
+            <!-- Filter Dropdown -->
+            <div id="filter-menu" class="hidden absolute right-0 mt-2 w-48 p-1.5 rounded bg-surface-container border border-outline-variant z-30 flex flex-col gap-0.5">
+              <button type="button" data-filter="all" class="filter-option flex items-center justify-between px-2.5 py-1.5 rounded-sm bg-surface-container-high text-on-surface font-label text-label-md text-left">
+                <span>All Priorities</span>
+                <span class="material-symbols-outlined text-[14px] text-electric-violet">check</span>
+              </button>
+              <button type="button" data-filter="High" class="filter-option flex items-center justify-between px-2.5 py-1.5 rounded-sm text-on-surface-subtle hover:bg-surface-container-high hover:text-on-surface font-label text-label-md text-left">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-warm-amber"></span>High Priority</span>
+              </button>
+              <button type="button" data-filter="Medium" class="filter-option flex items-center justify-between px-2.5 py-1.5 rounded-sm text-on-surface-subtle hover:bg-surface-container-high hover:text-on-surface font-label text-label-md text-left">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-info"></span>Medium Priority</span>
+              </button>
+              <button type="button" data-filter="Low" class="filter-option flex items-center justify-between px-2.5 py-1.5 rounded-sm text-on-surface-subtle hover:bg-surface-container-high hover:text-on-surface font-label text-label-md text-left">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-on-surface-muted"></span>Low Priority</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort Control -->
+          <button type="button" id="sort-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline text-on-surface-subtle hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_vert</span>
+            <span id="sort-label" class="font-label text-label-md" data-design-text-token="label-md">Sort</span>
+          </button>
+
+          <!-- Team Member Avatar Stack -->
+          <div class="hidden xl:flex items-center -space-x-2 pl-1 pr-1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkXxStvsIBYqd5BCJsvjukz-uKNB642xyT5unNA8ZfqnOIDPzIvrgkPnATRZA92-zShB4vS4glMmdk7njHJwn8EokaTJmZWWu2hqCYpZfQcpOIKPYbP1AJ83uoMEpv5Iy7QT9yCTu2oQRdN_fM4mdBlD8oeOQ3sYJsEf3ZgKmJvmk5IgC-6HtArozoBciNugPIdfuwmwSa4bfNtbp6b1WxjwqRJafnSVnfcjBW1oL5XSy5giU" alt="Elena Vance" title="Elena Vance" class="w-7 h-7 rounded-full object-cover ring-2 ring-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHws0kTkqy8fREelvzk4Pg10QHJz0VPWj9xZjJtGGIYx2meTPGVHnnZ1dWvt54sqUKrF3j-iJDlHRtfTNOgwHtQvaGeh2eFq4Joy5IW4hCahmoPjTgpzGcxxqIQbXD1_LrGgfBGjkVatMhwY2lO7lhoNcUgbiXaZ3u741keLZzULpCP8ZXbK2df7DVDW9a4D5vM1mVywph28gTOtwhSD_MlXCKlsKxrY-_8yuSXii7IZsAAK4C" alt="Marcus Chen" title="Marcus Chen" class="w-7 h-7 rounded-full object-cover ring-2 ring-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBe0kJ4W9NWWXVsVI0Pkz6WBjCWfeBzXgA9K53UuaLf1wRF-KYDvD6c7T0Xjd7DrCgjnWiW1-eBNpEf6i0cgGzNHZovDtNDbJIkVwdr1_Bge7FI-_suubIGgt2C-LHOC9qYNSIhEO-wtXUoIGSYaCXIGSay-VK9Ji2l_B9_zCt64gRr26elLGQR4AfxoVV5V8e7lBqMUMHAQdFlv4RHzX0-D3N5KF792CtmbWkqJFXEeapv" alt="Sora Takahashi" title="Sora Takahashi" class="w-7 h-7 rounded-full object-cover ring-2 ring-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdbmVgN_q99h1YpQ7xNX40489vEWOeeco8iFUb3Qm8RULpaHy9irxZaMJG8VmWQpF48VWPETarIrhK-thJOhbsdN5ygwfYQovmogRlKujnRtNg2s60p5UDo_5yaxn3SgMLJmVhvSqqVWCq2TIZFy49ZG5s-HYbzveJL5VdfPiiiWrjUEyYDXIbSUY8p4hTIJxfp9j3oCci11kBoW04Hn7BwZa0d4PAvGOGHF-zVP4HwE-rS9s" alt="David Miller" title="David Miller" class="w-7 h-7 rounded-full object-cover ring-2 ring-surface">
+            <span class="w-7 h-7 rounded-full bg-surface-container-high border border-outline text-on-surface-subtle ring-2 ring-surface flex items-center justify-center font-mono text-mono-sm">+2</span>
+          </div>
+
+          <!-- Primary + Add Task CTA -->
+          <button type="button" id="header-add-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded bg-electric-violet text-on-electric-violet hover:bg-electric-violet-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-violet transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-6 overflow-x-auto">
+
+        <!-- TAB PANEL 1: Kanban Board View (Default) -->
+        <section id="panel-kanban" role="tabpanel" aria-labelledby="tab-kanban" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-start"></section>
+
+        <!-- TAB PANEL 2: List View -->
+        <section id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="hidden">
+          <div class="rounded bg-surface-container border border-outline overflow-hidden">
+            <div class="grid grid-cols-12 gap-4 px-4 py-3 border-b border-outline bg-surface-container-low font-label text-label-sm text-on-surface-muted uppercase tracking-wider">
+              <div class="col-span-5">Task</div>
+              <div class="col-span-2">Status</div>
+              <div class="col-span-2">Category</div>
+              <div class="col-span-1">Priority</div>
+              <div class="col-span-1">Due</div>
+              <div class="col-span-1 text-right">Owner</div>
+            </div>
+            <div id="list-view-rows" class="divide-y divide-outline"></div>
+          </div>
+        </section>
+
+        <!-- TAB PANEL 3: Timeline View -->
+        <section id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" class="hidden">
+          <div class="rounded bg-surface-container border border-outline p-6 flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Launch Sprint Schedule</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Nov 18 – Dec 06 · 2-week release cycle</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-sm bg-violet-tint text-on-violet-tint font-mono text-mono-sm">Sprint 14</span>
+            </div>
+            <div id="timeline-rows" class="flex flex-col gap-3"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Right Slide-over Task Detail Drawer (480px) -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 bg-surface/70 z-40 transition-opacity duration-drawer-enter"></div>
+  <aside id="task-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-task-title" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" class="hidden fixed top-0 right-0 w-[480px] max-w-full min-h-[1024px] h-[1024px] bg-surface-container border-l border-outline z-50 flex flex-col overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen|||h-[1024px]===h-screen">
+    <!-- Drawer Header -->
+    <header class="flex items-center justify-between px-6 py-4 border-b border-outline shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span id="drawer-task-id" class="px-2 py-0.5 rounded-xs bg-surface-container-high border border-outline font-mono text-mono-sm text-on-surface-subtle">CAD-101</span>
+        <span id="drawer-task-category" class="px-2 py-0.5 rounded-sm bg-violet-tint text-on-violet-tint font-label text-label-sm">Design</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" id="drawer-delete-btn" aria-label="Delete task" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:text-error hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+        </button>
+        <button type="button" id="drawer-close-btn" aria-label="Close task detail" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-6">
+      <!-- Editable Title -->
+      <div>
+        <input id="drawer-task-title" type="text" class="w-full bg-transparent border-0 p-0 font-headline text-headline-md text-on-surface focus:ring-0 focus:outline-none" value="">
+      </div>
+
+      <!-- Metadata Grid (Status, Priority, Assignee, Due Date) -->
+      <div class="grid grid-cols-2 gap-3 p-4 rounded bg-surface-container-low border border-outline">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-muted">Status</span>
+          <select id="drawer-status-select" class="bg-surface-container border border-outline rounded-sm px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-electric-violet focus:ring-0">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="in_review">In Review</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-muted">Priority</span>
+          <select id="drawer-priority-select" class="bg-surface-container border border-outline rounded-sm px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-electric-violet focus:ring-0">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-muted">Assignee</span>
+          <select id="drawer-assignee-select" class="bg-surface-container border border-outline rounded-sm px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-electric-violet focus:ring-0">
+            <option value="elena">Elena Vance</option>
+            <option value="marcus">Marcus Chen</option>
+            <option value="sora">Sora Takahashi</option>
+            <option value="david">David Miller</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-muted">Due Date</span>
+          <input id="drawer-due-input" type="text" class="bg-surface-container border border-outline rounded-sm px-2.5 py-1.5 font-mono text-mono-sm text-on-surface focus:border-electric-violet focus:ring-0">
+        </label>
+      </div>
+
+      <!-- Rich-text Description -->
+      <div class="flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface-subtle">Description</span>
+        <textarea id="drawer-description" rows="3" class="w-full rounded bg-surface-container-low border border-outline p-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-electric-violet focus:ring-0"></textarea>
+      </div>
+
+      <!-- Subtasks Checklist with Live Progress Bar -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-on-surface-subtle">Subtasks</span>
+          <span id="drawer-subtask-counter" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">0/0</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+          <div id="drawer-subtask-bar" class="h-full bg-electric-violet rounded-full transition-colors duration-state-change" style="width: 0%;"></div>
+        </div>
+        <div id="drawer-subtasks-list" class="flex flex-col gap-2"></div>
+      </div>
+
+      <!-- Activity & Comments Feed -->
+      <div class="flex flex-col gap-3 pt-4 border-t border-outline">
+        <span class="font-label text-label-md text-on-surface-subtle">Activity &amp; Comments</span>
+        <div id="drawer-comments-list" class="flex flex-col gap-3"></div>
+        <form id="drawer-comment-form" class="flex items-center gap-2 pt-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkXxStvsIBYqd5BCJsvjukz-uKNB642xyT5unNA8ZfqnOIDPzIvrgkPnATRZA92-zShB4vS4glMmdk7njHJwn8EokaTJmZWWu2hqCYpZfQcpOIKPYbP1AJ83uoMEpv5Iy7QT9yCTu2oQRdN_fM4mdBlD8oeOQ3sYJsEf3ZgKmJvmk5IgC-6HtArozoBciNugPIdfuwmwSa4bfNtbp6b1WxjwqRJafnSVnfcjBW1oL5XSy5giU" alt="Elena Vance" class="w-7 h-7 rounded-full object-cover shrink-0">
+          <input id="drawer-comment-input" type="text" placeholder="Write a comment..." class="flex-1 rounded bg-surface-container-low border border-outline px-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-electric-violet focus:ring-0">
+          <button type="submit" class="px-3 py-1.5 rounded bg-electric-violet text-on-electric-violet hover:bg-electric-violet-hover font-label text-label-md transition-colors duration-state-change">
+            Post
+          </button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Global Command Palette Modal (Cmd+K) -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 bg-surface/80 flex items-start justify-center pt-28 px-4">
+    <div class="w-full max-w-lg rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-outline">
+        <span class="material-symbols-outlined text-[18px] text-electric-violet" aria-hidden="true">search</span>
+        <input id="cmd-search-input" type="text" placeholder="Jump to task, filter by status, or create..." class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <button type="button" id="cmd-close-btn" class="px-1.5 py-0.5 rounded-xs bg-surface-container-high border border-outline font-mono text-mono-sm text-on-surface-muted">ESC</button>
+      </div>
+      <div id="cmd-results" class="p-2 max-h-72 overflow-y-auto flex flex-col gap-1"></div>
+    </div>
+  </div>
+
+  <!-- Quick Add Task Modal -->
+  <div id="add-task-modal" class="fixed inset-0 z-50 bg-surface/80 flex items-center justify-center px-4 hidden">
+    <form id="add-task-form" class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface">New Task</h2>
+        <button type="button" id="add-modal-close" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface-subtle">Title</span>
+        <input id="new-task-title" required type="text" placeholder="e.g., Audit checkout accessibility states" class="rounded bg-surface-container-low border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-electric-violet focus:ring-0">
+      </label>
+      <div class="grid grid-cols-3 gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-muted">Column</span>
+          <select id="new-task-status" class="rounded bg-surface-container-low border border-outline px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-electric-violet focus:ring-0">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="in_review">In Review</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-muted">Category</span>
+          <select id="new-task-category" class="rounded bg-surface-container-low border border-outline px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-electric-violet focus:ring-0">
+            <option value="Design">Design</option>
+            <option value="Development">Development</option>
+            <option value="Marketing">Marketing</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-muted">Priority</span>
+          <select id="new-task-priority" class="rounded bg-surface-container-low border border-outline px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-electric-violet focus:ring-0">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="add-modal-cancel" class="px-3.5 py-2 rounded text-on-surface-subtle hover:text-on-surface hover:bg-surface-container-high font-label text-label-lg">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded bg-electric-violet text-on-electric-violet hover:bg-electric-violet-hover font-label text-label-lg">Create Task</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# ninja log v7
+107	5788	8182705907413640	CMakeFiles/tasknova.dir/src/algorithms/TaskLinkedList.cpp.obj	fe6ce6cb8e86c57b
+82	11076	8182705907161581	CMakeFiles/tasknova.dir/src/main.cpp.obj	f542ae55334e7ee
+130	14954	8182705907649169	CMakeFiles/tasknova.dir/src/controllers/TaskController.cpp.obj	c37b5f2359b651f4
+14956	18111	8182706055907879	tasknova.exe	9a5e2bda353d183b
+109	12998	8182752695723500	CMakeFiles/tasknova.dir/src/main.cpp.obj	f542ae55334e7ee
+13006	15969	8182752824701642	tasknova.exe	9a5e2bda353d183b
