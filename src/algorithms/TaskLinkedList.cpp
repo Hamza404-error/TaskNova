@@ -7,6 +7,13 @@
 
 namespace tasknova {
 
+// ============================================================================
+// [PART 1 - Hamza Hany]: Memory Management & Basic CRUD Operations
+// - Destructor & Move Semantics: Prevents memory leaks and transfers ownership in O(1)
+// - append / prepend: O(1) insertion using head_ and tail_ pointers
+// - removeById / findNodeById / updateById: O(n) traversal to safely update links
+// ============================================================================
+
 TaskLinkedList::~TaskLinkedList() {
     clear();
 }
@@ -124,6 +131,13 @@ bool TaskLinkedList::updateById(int id, const Task& updated) {
     return true;
 }
 
+// ============================================================================
+// [PART 2 - Mohamed Gamal]: Data Conversion, Unified Comparator & Filtering
+// - toVector / toJsonArray: Converts linked nodes into contiguous vector or JSON
+// - compareTasks: Unified comparator for all SortFields + ID tie-breaker + ASC/DESC
+// - matchesFilters & sort: Case-insensitive filtering and sorting algorithm dispatcher
+// ============================================================================
+
 std::vector<Task> TaskLinkedList::toVector() const {
     std::vector<Task> result;
     result.reserve(size_);
@@ -200,7 +214,7 @@ int TaskLinkedList::compareTasks(
         break;
     }
     case SortField::ID: {
-        cmp = (a.id < b.id) ? -1 : (a.id > b.id ? 1 : 0);
+        cmp = (a.id < b.id) ? -1 : (a.id > b.id) ? 1 : 0);
         break;
     }
     }
@@ -245,7 +259,10 @@ void TaskLinkedList::sort(SortField field, SortOrder order, SortAlgorithm algo, 
 }
 
 // ============================================================================
-// Merge Sort (In-Place Doubly Linked List O(n log n))
+// [PART 3 - Saeed]: Merge Sort (In-Place Doubly Linked List - O(n log n))
+// - splitMiddle: Uses Fast & Slow pointers to divide the list into two halves
+// - mergeSorted: Re-links next/prev pointers in sorted order without copying data
+// - mergeSort: Guarantees O(n log n) time in all cases + chrono benchmarking
 // ============================================================================
 
 TaskNode* TaskLinkedList::splitMiddle(TaskNode* source) {
@@ -335,7 +352,9 @@ void TaskLinkedList::mergeSort(SortField field, SortOrder order, AlgorithmMetric
 }
 
 // ============================================================================
-// Quick Sort (Doubly Linked List Partition)
+// [PART 4 - Ahmed Hosseini]: Quick Sort & Insertion Sort (Doubly Linked List)
+// - Quick Sort: Picks tail as pivot and swaps node data (std::swap) for partitioning
+// - Insertion Sort: Detaches nodes and re-links them into a sorted list in O(1) space
 // ============================================================================
 
 TaskNode* TaskLinkedList::partitionList(
@@ -389,10 +408,6 @@ void TaskLinkedList::quickSort(SortField field, SortOrder order, AlgorithmMetric
     metrics.elapsedUs = std::chrono::duration<double, std::micro>(end - start).count();
 }
 
-// ============================================================================
-// Insertion Sort (Doubly Linked List)
-// ============================================================================
-
 void TaskLinkedList::insertionSort(SortField field, SortOrder order, AlgorithmMetrics& metrics) {
     auto start = std::chrono::high_resolution_clock::now();
     metrics.algorithmName = "Insertion Sort (Linked List)";
@@ -441,7 +456,11 @@ void TaskLinkedList::insertionSort(SortField field, SortOrder order, AlgorithmMe
 }
 
 // ============================================================================
-// Searching Algorithms
+// [PART 5 - Ahmed Islam]: Searching Algorithms (Linear & Binary) & String Parsers
+// - linearSearch: O(n) sequential scan matching substrings across task fields
+// - binarySearch / binarySearchById: Copies & sorts into std::vector first (O(n log n))
+//   since Linked Lists lack O(1) random access, then performs lower-bound binary search
+// - parse*: Helper functions mapping string inputs to Enum values
 // ============================================================================
 
 std::vector<Task> TaskLinkedList::search(
@@ -633,4 +652,4 @@ SearchAlgorithm TaskLinkedList::parseSearchAlgorithm(const std::string& s) {
     return SearchAlgorithm::LINEAR_SEARCH;
 }
 
-} // namespace tasknova
+} // namespace tasknova⃁
